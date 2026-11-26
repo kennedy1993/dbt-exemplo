@@ -186,7 +186,7 @@ O uso de um ambiente virtual isolado é um requisito mandatário em engenharia d
 2. Crie a conta de serviço (ex: `dbt-707`).
 3. Vá na aba **Chaves (Keys)** > **Adicionar Chave** > **Criar nova chave (JSON)**.
 4. Salve o arquivo gerado como:
-   `c:\Users\lustrabits\Documents\Projeto-DBT\dbt_exemplo\service-account.json`
+   `dbt_exemplo/service-account.json` (na pasta do projeto)
 
 #### 3. Configuração de Papéis (IAM) — A Pegadinha do BigQuery
 > [!IMPORTANT]
@@ -208,7 +208,7 @@ O projeto foi inicializado de forma silenciosa e estruturada dentro do diretóri
 dbt init dbt_exemplo --skip-profile-setup
 ```
 
-Arquivo de configuração principal ([dbt_project.yml](file:///c:/Users/lustrabits/Documents/Projeto-DBT/dbt_exemplo/dbt_project.yml)):
+Arquivo de configuração principal ([dbt_project.yml](dbt_exemplo/dbt_project.yml)):
 ```yaml
 name: 'dbt_exemplo'
 version: '1.0.0'
@@ -240,7 +240,7 @@ models:
 
 ### Etapa 5: Gestão Segura de Perfis (`profiles.yml`)
 
-O arquivo [profiles.yml](file:///c:/Users/lustrabits/Documents/Projeto-DBT/dbt_exemplo/profiles.yml) define como o dbt conecta no Data Warehouse:
+O arquivo [profiles.yml](dbt_exemplo/profiles.yml) define como o dbt conecta no Data Warehouse:
 
 ```yaml
 dbt_exemplo:
@@ -261,7 +261,7 @@ dbt_exemplo:
 
 > [!CAUTION]
 > **Segurança de Credenciais:**  
-> O arquivo [.gitignore](file:///c:/Users/lustrabits/Documents/Projeto-DBT/.gitignore) está configurado com `*.json` para garantir que o `service-account.json` **NUNCA** seja versionado para o repositório remoto no GitHub.
+> O arquivo [.gitignore](.gitignore) está configurado com `*.json` para garantir que o `service-account.json` **NUNCA** seja versionado para o repositório remoto no GitHub.
 
 ---
 
@@ -411,7 +411,7 @@ ORDER BY data_pedido DESC, pedido_id DESC;
 | `Could not find profile named 'dbt_exemplo'` | O dbt procura por padrão em `~/.dbt/profiles.yml`. | Criado `profiles.yml` local e executado com `--profiles-dir .`, além de espelhado em `~/.dbt/`. |
 | `No dbt_project.yml found at expected path` | Execução do comando `dbt run` na pasta raiz `Projeto-DBT` em vez da subpasta `dbt_exemplo`. | Entrar na pasta do projeto (`cd dbt_exemplo`) antes de rodar os comandos do dbt. |
 | `FAIL 1 not_null_my_first_dbt_model_id` | Modelo de exemplo vinha com registro nulo intencional (`SELECT null AS id`). | Ajustado filtro `WHERE id IS NOT NULL` no modelo, alcançando 100% de aprovação nos testes. |
-| `Syntax Error at line ... dbtools` | Extensão *Oracle SQL Developer* tentando validar arquivos `.sql` com sintaxe Jinja (`{{ ... }}`) como SQL puro. | Configurado [`.vscode/settings.json`](file:///c:/Users/lustrabits/Documents/Projeto-DBT/.vscode/settings.json) associando `*.sql` para `jinja-sql`. |
+| `Syntax Error at line ... dbtools` | Extensão *Oracle SQL Developer* tentando validar arquivos `.sql` com sintaxe Jinja (`{{ ... }}`) como SQL puro. | Configurado [`.vscode/settings.json`](.vscode/settings.json) associando `*.sql` para `jinja-sql`. |
 | `CREATE TABLE (0.0 rows)` ao usar `partition_by` em datas históricas | No **BigQuery Sandbox (Free Tier)**, partições com data anterior a 60 dias expiram e são descartadas automaticamente. | Mantida a **Clusterização (`cluster_by`)** sem particionamento por data histórica no ambiente Sandbox, preservando todas as 15 linhas. |
 
 ---
